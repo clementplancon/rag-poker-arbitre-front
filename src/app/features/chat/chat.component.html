@@ -1,0 +1,97 @@
+<div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <span class="chip">♠</span>
+        <h1>Arbitre Poker – RAG</h1>
+      </div>
+      <div class="mode">
+        <span class="mode-label">Mode arbitre</span>
+      
+        <label class="toggle" role="switch"
+               [attr.aria-checked]="mode() === 'arbitre'">
+          <input type="checkbox"
+                 [checked]="mode() === 'arbitre'"
+                 (change)="onToggleArbitre($event)"
+                 aria-label="Activer le mode arbitre" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      
+        <button class="hint" type="button"
+                aria-describedby="modeArbitreHelp"
+                (focus)="showHint=true" (blur)="showHint=false"
+                (mouseenter)="showHint=true" (mouseleave)="showHint=false">?</button>
+      
+        <span class="tooltip" id="modeArbitreHelp" role="tooltip" [class.show]="showHint">
+          Par défaut, les réponses sont adaptées à un joueur débutant (claires et pédagogiques).
+          Active « Mode arbitre » pour une réponse plus détaillée, précise… mais aussi plus technique.
+        </span>
+      </div>
+      @if (auth.me()) {
+        <app-user-menu />
+      } @else {
+        <a href="/login" class="link">Connexion</a>
+      }
+    </header>
+  
+    <section class="filters card">
+        <p style="margin: 0; font-size: 14px;">Merci d'indiquer les formats et phases de jeu concernés par la demande.</p><br>
+      <div>
+        <span class="label">Formats : </span>
+        @for (f of formats; track f) {
+          <button type="button" class="pill" [class.sel]="selectedFormats().includes(f)" (click)="toggleArr(selectedFormats, f)">{{ f }}</button>
+        }
+      </div>
+      <div>
+        <span class="label">Phases : </span>
+        @for (p of phases; track p) {
+          <button type="button" class="pill" [class.sel]="selectedPhases().includes(p)" (click)="toggleArr(selectedPhases, p)">{{ p }}</button>
+        }
+      </div>
+    </section>
+  
+    <section class="chat card">
+        <div class="msgs" #msgs>
+          @for (m of messages(); track $index) {
+            <div class="msg" [class.user]="m.role==='user'" [class.assistant]="m.role==='assistant'">
+              <div class="bubble">
+                <div [innerHTML]="m.content | md"></div>
+              </div>
+            </div>
+          }
+      
+          @if (draftAnswer().length) {
+            <div class="msg assistant">
+              <div class="bubble">
+                <div [innerHTML]="draftAnswer() | md"></div>
+              </div>
+            </div>
+          }
+      
+          @if (loading()) {
+            <div class="loader">
+              <div class="card-loader">
+                <span class="s s1">♠</span><span class="s s2">♥</span><span class="s s3">♦</span><span class="s s4">♣</span>
+              </div>
+              <div class="txt">Réflexion en cours…</div>
+            </div>
+          }
+        </div>
+      
+        <div class="askbar">
+          <textarea
+            [(ngModel)]="questionModel"
+            [ngModelOptions]="{standalone: true}"
+            rows="3"
+            placeholder="Pose ta question (Entrée = envoyer, Shift+Entrée = retour à la ligne)"
+            (keydown)="onKeydown($event)"></textarea>
+      
+            <button class="send icon" (click)="onAsk()" [disabled]="isSendDisabled" aria-label="Envoyer">
+                <!-- Icône “paper plane” en SVG -->
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                  <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/>
+                </svg>
+              </button>
+        </div>
+      </section>
+  </div>
+  

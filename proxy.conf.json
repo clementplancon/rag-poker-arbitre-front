@@ -1,0 +1,23 @@
+{
+    "/rag": {
+      "target": "http://localhost:3000",
+      "secure": false,
+      "changeOrigin": true
+    },
+    "/health": {
+      "target": "http://localhost:3000",
+      "secure": false,
+      "changeOrigin": true
+    },
+    "/auth": {
+      "target": "http://localhost:3000",
+      "secure": false,
+      "changeOrigin": true
+    },
+    "/quota": {
+      "target": "http://localhost:3000",
+      "secure": false,
+      "changeOrigin": true
+    }
+  }
+  
